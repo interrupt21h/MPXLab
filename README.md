@@ -23,6 +23,10 @@ The existing development release is v11.0. The initial GitHub publication is bei
 | Full-band spectral surveys | ALERT-C traffic analysis | Bit-field diagrams and integrity checks | Offline reference decoding |
 | Dual-RX comparative measurements | Catalog and location mapping | Historical packet inspection | Controlled laboratory replay |
 
+## Live reception
+
+[Real-world screenshot gallery and reception observations](docs/screenshots.md) documents the v11 interface, decoded US ALERT-C traffic and accelerated RF display.
+
 ## Engineering principles
 
 - Preserve original observations independently of derived interpretations.
@@ -41,6 +45,8 @@ This is experimental software, not a certified broadcast measurement instrument 
 
 ## Documentation
 
+- [Installation and quickstart](docs/quickstart.md)
+- [Command-line reference](docs/cli.md)
 - [Architecture and evidence model](docs/architecture.md)
 - [Development roadmap](docs/roadmap.md)
 
