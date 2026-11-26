@@ -1,0 +1,3 @@
+# Security and responsible operation
+
+MPXLab is experimental research software. The web server is not an authentication boundary. Keep it loopback-bound or place it behind an authenticated reverse proxy; do not expose it directly to the Internet. Keep device configuration, credentials, RF captures and licensed mapping data out of public commits. Treat traffic interpretations as experimental, not safety-critical information. Use physical transmission only in authorized isolated laboratory environments. Report security defects privately to the repository maintainer rather than posting exploit details in public issues.
