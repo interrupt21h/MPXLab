@@ -1,5 +1,7 @@
 # MPXLab
 
+![MPXLab identity](assets/logo.svg)
+
 **The Open FM Broadcast Protocol Laboratory**
 
 *Observe · Decode · Dissect · Experiment.*
@@ -10,7 +12,7 @@ Initially developed for ADALM-Pluto, the architecture separates RF acquisition, 
 
 ## Project status
 
-The existing development release is v11.0. The initial GitHub publication is being staged; this repository is not yet a complete installable distribution. Source, documentation and artwork must be imported before the quickstart can be used.
+The existing development release is v11.0. The initial GitHub publication is being staged; this repository is not yet a complete installable distribution. The project identity and architecture documentation are published. The complete software tree and generated artwork are prepared separately and have not yet been pushed.
 
 ## Capabilities of the development release
 
@@ -36,6 +38,15 @@ Linux (including DragonOS), Python, NumPy, SciPy, PyADI-IIO, a compatible Redsea
 ## Limitations
 
 This is experimental software, not a certified broadcast measurement instrument or navigation service. Full-band simultaneous capture depends on hardware transport throughput. Dual RX on compatible Pluto hardware shares the receive local oscillator. The offline reference decoder is not a replacement for a continuously tracking live demodulator. Physical SDR transmission is intended for authorized, isolated laboratory operation.
+
+## Documentation
+
+- [Architecture and evidence model](docs/architecture.md)
+- [Development roadmap](docs/roadmap.md)
+
+## License
+
+The repository is publicly visible; a distribution license has not yet been selected.
 
 ## References
 
