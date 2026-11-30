@@ -1,0 +1,30 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy wsproto
+      - run: make
+      - run: python -m unittest -v
+      - run: python -m py_compile *.py
+      - run: python -c "from pathlib import Path; Path('/tmp/dashboard.js').write_text(Path('index.html').read_text().split('<script>')[1].split('</script>')[0])" && node --check /tmp/dashboard.js
+  decoder-integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy wsproto meson ninja
+      - run: sudo apt-get update && sudo apt-get install -y libsndfile1-dev libliquid-dev nlohmann-json3-dev
+      - run: |
+          git clone --depth 1 --branch v1.3.1 https://github.com/windytan/redsea.git /tmp/redsea
+          meson setup /tmp/redsea/build /tmp/redsea
+          meson compile -C /tmp/redsea/build
+          echo /tmp/redsea/build >> "$GITHUB_PATH"
+      - run: redsea --version && python -m unittest -v test_advanced.AdvancedTests.test_redsea_bits test_advanced.AdvancedTests.test_redsea_rf

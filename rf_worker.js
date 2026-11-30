@@ -1,0 +1,2 @@
+importScripts('/palettes.js','/rf_engine.js');let engine;
+onmessage=e=>{let m=e.data;try{if(m.type==='init'){engine=new RFEngine(m.s,m.w,data=>postMessage(data),m.software);engine.connect();}else if(m.type==='resize')engine.resize(...m.size);else if(m.type==='settings'){engine.settings(m.cfg);if(m.reconnect)engine.connect();}else if(m.type==='reset'){engine.peak=engine.last?.slice();engine.draw();}}catch(err){postMessage({fatal:String(err)});}};

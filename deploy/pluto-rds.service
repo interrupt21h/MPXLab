@@ -1,0 +1,21 @@
+[Unit]
+Description=Pluto RDS Observatory
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=plutords
+Group=plutords
+WorkingDirectory=/var/lib/pluto-rds
+ExecStart=/opt/pluto-rds/.venv/bin/python /opt/pluto-rds/receiver.py --uri ip:192.168.50.10 --center 95.7 --rate 3000000 --channelizer native --discover --threshold 6 --agc --rf-fps 30 --rf-adaptive --db /var/lib/pluto-rds/rds.sqlite
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=30
+StateDirectory=pluto-rds
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target
