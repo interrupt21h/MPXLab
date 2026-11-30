@@ -12,7 +12,7 @@ Originally developed as Pluto RDS Observatory, the platform targets ADALM-Pluto 
 
 ![Live spectrum and waterfall](assets/screenshots/rf-spectrum.jpg)
 
-*Actual 95.7 MHz reception, November 26, 2026. The captured display reports WebGL2 worker rendering and approximately 23.5 FPS. This is an observed snapshot, not a sustained benchmark.*
+*Actual 95.7 MHz reception, November 29, 2026: Graphite theme, Thermal waterfall, WebGL2 worker rendering at 13.7 FPS, 2.96 observed MSPS, 4,191 groups and zero dropped decoder buffers at capture time. These are snapshot measurements, not sustained benchmarks.*
 
 | Packet analysis | Traffic analysis |
 | --- | --- |
