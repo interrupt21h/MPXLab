@@ -1,7 +1,5 @@
 # Installation and first capture
 
-> Publication staging: these instructions apply to the complete v11.0 source tree, which has not yet been imported into this repository.
-
 On DragonOS or compatible Debian/Ubuntu:
 
 ```bash
@@ -25,4 +23,4 @@ Open http://127.0.0.1:8080. For a VM, use an SSH tunnel to render in the host br
 ssh -N -L 8080:127.0.0.1:8080 user@VM_ADDRESS
 ```
 
-Run `make test` after source import. Hardware operation and browser performance require target-system verification.
+Run `make test` after installation. Hardware operation and browser performance require target-system verification.

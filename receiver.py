@@ -166,7 +166,8 @@ def serve(state,port,bind):
         def do_GET(self):
             url=urlsplit(self.path)
             download=None
-            if url.path=='/replay': body=Path(__file__).with_name('replay.html').read_bytes(); mime='text/html; charset=utf-8'
+            if url.path=='/assets/icon.svg': body=(Path(__file__).parent/'assets'/'icon.svg').read_bytes(); mime='image/svg+xml'
+            elif url.path=='/replay': body=Path(__file__).with_name('replay.html').read_bytes(); mime='text/html; charset=utf-8'
             elif url.path=='/replay-ui.js': body=Path(__file__).with_name('replay-ui.js').read_bytes(); mime='text/javascript'
             elif url.path in ('/api/capture','/download/capture.json','/download/capture.jsonl','/download/capture.csv','/download/experiment.json'):
                 try:
